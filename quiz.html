@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz – EduSpace</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-logo">Edu<span>Space</span></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="courses.html">Courses</a></li>
+    <li><a href="quiz.html" class="active">Quiz</a></li>
+    <li><a href="resources.html">Resources</a></li>
+    <li><a href="videos.html">Videos</a></li>
+  </ul>
+  <div class="nav-avatar">MM</div>
+</nav>
+
+<div class="page-header">
+  <h1>🧠 Knowledge Quiz</h1>
+  <p>Test what you have learned across your courses</p>
+</div>
+
+<div class="quiz-wrapper">
+  <div class="quiz-card" id="quizCard">
+    <p class="quiz-progress-label">Question <span id="qNum">1</span> of <span id="qTotal">6</span></p>
+    <div class="quiz-bar-wrap">
+      <div class="quiz-bar" id="quizBar" style="width:0%"></div>
+    </div>
+    <p class="quiz-question" id="quizQuestion"></p>
+    <div class="quiz-options" id="quizOptions"></div>
+    <p class="quiz-feedback" id="quizFeedback"></p>
+    <button class="quiz-next" id="quizNext" onclick="nextQuestion()">Next Question →</button>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>© 2026 EduSpace · Personal Learning Portal</p>
+</footer>
+
+<script>
+const questions = [
+  {
+    q: "What is the basic accounting equation?",
+    opts: ["Assets = Liabilities + Equity", "Revenue − Expenses = Profit", "Cash + Inventory = Capital", "Debits = Credits only"],
+    ans: 0,
+    exp: "Correct! Assets always equal Liabilities plus Owner's Equity."
+  },
+  {
+    q: "Which of these is the derivative of sin(x)?",
+    opts: ["−cos(x)", "cos(x)", "tan(x)", "−sin(x)"],
+    ans: 1,
+    exp: "Correct! The derivative of sin(x) is cos(x)."
+  },
+  {
+    q: "What type of bond is found in alkanes?",
+    opts: ["Double C=C bond", "Triple C≡C bond", "Single C−C bond", "Ionic bond"],
+    ans: 2,
+    exp: "Correct! Alkanes contain only single C−C and C−H bonds."
+  },
+  {
+    q: "Which data structure uses LIFO order?",
+    opts: ["Queue", "Heap", "Stack", "Linked List"],
+    ans: 2,
+    exp: "Correct! A Stack follows Last In, First Out (LIFO) order."
+  },
+  {
+    q: "What does a Balance Sheet show?",
+    opts: ["Revenue over a period", "Assets, liabilities & equity at a moment", "Monthly cash flow", "Employee salaries"],
+    ans: 1,
+    exp: "Correct! A Balance Sheet is a snapshot of financial position at a point in time."
+  },
+  {
+    q: "What is the integral of 2x with respect to x?",
+    opts: ["x²+ C", "2 + C", "x + C", "2x² + C"],
+    ans: 0,
+    exp: "Correct! ∫2x dx = x² + C by the power rule."
+  }
+];
+
+let current = 0, score = 0;
+
+function renderQuestion() {
+  const q = questions[current];
+  document.getElementById('qNum').textContent = current + 1;
+  document.getElementById('qTotal').textContent = questions.length;
+  document.getElementById('quizBar').style.width = ((current / questions.length) * 100) + '%';
+  document.getElementById('quizQuestion').textContent = q.q;
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizNext').style.display = 'none';
+
+  const opts = document.getElementById('quizOptions');
+  opts.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = opt;
+    btn.onclick = () => answer(i, btn);
+    opts.appendChild(btn);
+  });
+}
+
+function answer(idx, btn) {
+  const q = questions[current];
+  const allBtns = document.querySelectorAll('.quiz-option');
+  allBtns.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('quizFeedback');
+  if (idx === q.ans) {
+    btn.classList.add('correct');
+    fb.textContent = '✓ ' + q.exp;
+    fb.className = 'quiz-feedback ok';
+    score++;
+  } else {
+    btn.classList.add('wrong');
+    allBtns[q.ans].classList.add('correct');
+    fb.textContent = '✗ Not quite — the correct answer is highlighted.';
+    fb.className = 'quiz-feedback bad';
+  }
+  document.getElementById('quizNext').style.display = 'block';
+}
+
+function nextQuestion() {
+  current++;
+  if (current < questions.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  const pct = Math.round((score / questions.length) * 100);
+  const card = document.getElementById('quizCard');
+  card.innerHTML = `
+    <div class="quiz-result">
+      <span class="score-big">${pct}%</span>
+      <h2>Quiz Complete!</h2>
+      <p>You got <strong>${score}</strong> out of <strong>${questions.length}</strong> questions correct.</p>
+      <p>${pct >= 70 ? '🎉 Great work! Keep it up.' : '📖 Review your notes and try again!'}</p>
+      <button class="btn-primary" onclick="location.reload()" style="border:none;cursor:pointer;margin-top:1rem">Retry Quiz ↺</button>
+    </div>
+  `;
+}
+
+renderQuestion();
+</script>
+</body>
+</html>

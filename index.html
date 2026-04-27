@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduSpace – My Learning Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo">Edu<span>Space</span></div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="courses.html">Courses</a></li>
+    <li><a href="quiz.html">Quiz</a></li>
+    <li><a href="resources.html">Resources</a></li>
+    <li><a href="videos.html">Videos</a></li>
+  </ul>
+  <div class="nav-avatar">MM</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-shapes">
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+    <div class="shape s3"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-greeting">Welcome back, <strong>Student</strong> 👋</p>
+    <h1 class="hero-title">Your Personal<br/><em>Learning Universe</em></h1>
+    <p class="hero-sub">Track progress, study courses, test your knowledge, and access all your academic resources — in one place.</p>
+    <a href="courses.html" class="btn-primary">Start Learning →</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <span class="stat-num" data-target="4">0</span>
+      <span class="stat-label">Courses</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" data-target="12">0</span>
+      <span class="stat-label">Lessons Done</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" data-target="78">0</span>
+      <span class="stat-label">Quiz Score %</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" data-target="6">0</span>
+      <span class="stat-label">Resources</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRESS OVERVIEW -->
+<section class="section progress-section">
+  <h2 class="section-title">My Progress</h2>
+  <div class="progress-grid">
+
+    <div class="progress-card">
+      <div class="progress-info">
+        <span class="course-tag">Mathematics</span>
+        <h3>Calculus II</h3>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" style="--w:72%"></div>
+      </div>
+      <span class="progress-pct">72%</span>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-info">
+        <span class="course-tag">Sciences</span>
+        <h3>Organic Chemistry</h3>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" style="--w:45%"></div>
+      </div>
+      <span class="progress-pct">45%</span>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-info">
+        <span class="course-tag">Management</span>
+        <h3>Accounting Fundamentals</h3>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" style="--w:90%"></div>
+      </div>
+      <span class="progress-pct">90%</span>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-info">
+        <span class="course-tag">Computer Science</span>
+        <h3>Data Structures</h3>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" style="--w:30%"></div>
+      </div>
+      <span class="progress-pct">30%</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- QUICK ACCESS -->
+<section class="section quick-section">
+  <h2 class="section-title">Quick Access</h2>
+  <div class="quick-grid">
+    <a href="courses.html" class="quick-card qc-1">
+      <div class="qc-icon">📚</div>
+      <h3>Courses</h3>
+      <p>Browse your lessons and structured learning paths</p>
+    </a>
+    <a href="quiz.html" class="quick-card qc-2">
+      <div class="qc-icon">🧠</div>
+      <h3>Quiz</h3>
+      <p>Test your knowledge with interactive quizzes</p>
+    </a>
+    <a href="resources.html" class="quick-card qc-3">
+      <div class="qc-icon">📁</div>
+      <h3>Resources</h3>
+      <p>Download PDFs, notes, and study materials</p>
+    </a>
+    <a href="videos.html" class="quick-card qc-4">
+      <div class="qc-icon">🎬</div>
+      <h3>Videos</h3>
+      <p>Watch embedded lecture and tutorial videos</p>
+    </a>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2026 EduSpace · Personal Learning Portal</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

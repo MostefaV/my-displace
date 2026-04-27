@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resources – EduSpace</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-logo">Edu<span>Space</span></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="courses.html">Courses</a></li>
+    <li><a href="quiz.html">Quiz</a></li>
+    <li><a href="resources.html" class="active">Resources</a></li>
+    <li><a href="videos.html">Videos</a></li>
+  </ul>
+  <div class="nav-avatar">MM</div>
+</nav>
+
+<div class="page-header">
+  <h1>📁 Study Resources</h1>
+  <p>Download notes, summaries, and reference materials</p>
+</div>
+
+<div class="resources-grid">
+
+  <div class="res-card">
+    <div class="res-icon">📄</div>
+    <span class="res-type">PDF · Mathematics</span>
+    <h3>Calculus II – Full Summary</h3>
+    <p>Complete notes covering integrals, series convergence, and polar coordinates with worked examples.</p>
+    <a href="#" class="btn-download" onclick="fakeDownload(event, this)">⬇ Download PDF</a>
+  </div>
+
+  <div class="res-card">
+    <div class="res-icon">📊</div>
+    <span class="res-type">Excel · Management</span>
+    <h3>Accounting Practice Workbook</h3>
+    <p>Spreadsheet with journal entry exercises, trial balance templates, and income statement models.</p>
+    <a href="#" class="btn-download" onclick="fakeDownload(event, this)">⬇ Download XLSX</a>
+  </div>
+
+  <div class="res-card">
+    <div class="res-icon">🧪</div>
+    <span class="res-type">PDF · Sciences</span>
+    <h3>Organic Chemistry Reaction Sheet</h3>
+    <p>Cheat sheet of the 40 most important reactions, mechanisms, and named reactions for exams.</p>
+    <a href="#" class="btn-download" onclick="fakeDownload(event, this)">⬇ Download PDF</a>
+  </div>
+
+  <div class="res-card">
+    <div class="res-icon">💻</div>
+    <span class="res-type">PDF · Computer Science</span>
+    <h3>Data Structures Reference Card</h3>
+    <p>Big-O complexity tables, tree traversal algorithms, and sorting visualizations in one page.</p>
+    <a href="#" class="btn-download" onclick="fakeDownload(event, this)">⬇ Download PDF</a>
+  </div>
+
+  <div class="res-card">
+    <div class="res-icon">📝</div>
+    <span class="res-type">Notes · Mathematics</span>
+    <h3>Integral Techniques Cheat Sheet</h3>
+    <p>Quick reference for integration by parts, substitution, partial fractions, and trigonometric integrals.</p>
+    <a href="#" class="btn-download" onclick="fakeDownload(event, this)">⬇ Download PDF</a>
+  </div>
+
+  <div class="res-card">
+    <div class="res-icon">📋</div>
+    <span class="res-type">Template · Management</span>
+    <h3>Balance Sheet Template</h3>
+    <p>A ready-to-use balance sheet template with automatic totals and color-coded sections.</p>
+    <a href="#" class="btn-download" onclick="fakeDownload(event, this)">⬇ Download XLSX</a>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <p>© 2026 EduSpace · Personal Learning Portal</p>
+</footer>
+
+<script>
+function fakeDownload(e, btn) {
+  e.preventDefault();
+  const orig = btn.textContent;
+  btn.textContent = '✓ Ready!';
+  btn.style.background = 'var(--teal)';
+  btn.style.color = '#fff';
+  btn.style.borderColor = 'var(--teal)';
+  setTimeout(() => {
+    btn.textContent = orig;
+    btn.style.background = '';
+    btn.style.color = '';
+    btn.style.borderColor = '';
+  }, 2000);
+}
+</script>
+</body>
+</html>
